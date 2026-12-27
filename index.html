@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#315d8b">
+<meta name="description" content="แอปฝึกคำศัพท์อังกฤษ-ไทย ใช้งานออฟไลน์และเพิ่มคำศัพท์ได้">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<title>E Vocabulary</title>
+<style>
+:root{--blue:#315d8b;--light:#a5b8cf;--bg:#f1f4fa;--ink:#172638;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+header{background:var(--blue);color:white;padding:22px 18px 18px;border-radius:0 0 22px 22px}
+header h1{margin:0;font-size:25px}header p{margin:5px 0 0;opacity:.85}
+main{max-width:720px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.tab{border:0;border-radius:13px;padding:13px 16px;font-size:16px;font-weight:650;cursor:pointer}
+.tab{background:#dfe7f1;color:var(--blue)}.tab.active,button.primary{background:var(--blue);color:white}
+.card{background:var(--card);border:1px solid #dbe2ec;border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 3px 14px #2233440a}
+.muted{color:#64758a}.word{font-size:32px;font-weight:750;text-align:center;margin:26px 0}
+input,select,textarea{width:100%;padding:15px;border:1.5px solid #c7d2df;border-radius:13px;font:inherit;background:white;margin:7px 0 12px}
+.actions{display:flex;gap:10px}.actions button{flex:1}
+.option{display:block;width:100%;text-align:left;background:#eef2f8;margin:9px 0;color:var(--ink)}
+.option.correct{background:#d9f4e2}.option.wrong{background:#ffe0e0}
+.progress{height:8px;background:#e6ebf2;border-radius:10px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:var(--blue)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #edf0f5;padding:12px 0}
+.small{font-size:13px}.hidden{display:none!important}.notice{padding:12px;background:#edf3fb;border-radius:12px}
+@media(min-width:600px){main{padding:22px}}
+</style>
+</head>
+<body>
+<header><h1>📘 E Vocabulary</h1><p>ฝึกคำศัพท์อังกฤษ • เพิ่มคำเอง • ใช้ได้แม้ออฟไลน์</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-page="quiz">ฝึกทำข้อสอบ</button>
+<button class="tab" data-page="cards">ทบทวนคำศัพท์</button>
+<button class="tab" data-page="add">เพิ่มคำศัพท์</button>
+<button class="tab" data-page="manage">จัดการคำศัพท์</button>
+</div>
+<section id="quiz" class="page">
+<div class="card"><div class="muted" id="qcount">ข้อ 1 / 10 · คะแนน 0</div><div class="progress"><span id="bar" style="width:0%"></span></div>
+<p class="muted" id="prompt">เลือกคำศัพท์ภาษาอังกฤษที่ตรงกับภาษาไทย</p><div class="word" id="question">วันอาทิตย์</div>
+<div id="choices"></div><div id="feedback" class="notice hidden"></div>
+<div class="actions"><button class="primary" id="check">ตรวจคำตอบ</button><button class="primary" id="next">ข้อต่อไป →</button></div>
+</div>
+<div class="card"><label>รูปแบบการฝึก</label><select id="mode"><option value="choice">เลือกคำตอบ (ไทย → อังกฤษ)</option><option value="type">พิมพ์คำตอบ (ไทย → อังกฤษ)</option><option value="reverse">เลือกคำตอบ (อังกฤษ → ไทย)</option></select><button id="restart" class="primary">เริ่มชุดข้อสอบใหม่</button></div>
+</section>
+<section id="cards" class="page hidden"><div class="card"><p class="muted">แตะปุ่มเพื่อดูคำแปล แล้วเลื่อนไปคำถัดไป</p><div class="word" id="flashword">Sunday</div><div class="word" id="flashmeaning" style="font-size:24px">วันอาทิตย์</div><div class="actions"><button id="reveal" class="primary">ซ่อน / แสดงคำแปล</button><button id="fcnext" class="primary">คำถัดไป →</button></div><p id="fcpos" class="muted" style="text-align:center"></p></div></section>
+<section id="add" class="page hidden"><div class="card"><h2>เพิ่มคำศัพท์ใหม่</h2><label>คำศัพท์ภาษาอังกฤษ</label><input id="newEn" placeholder="เช่น Sunday"><label>คำแปลภาษาไทย</label><input id="newTh" placeholder="เช่น วันอาทิตย์"><label>ตัวอย่างประโยค (ไม่บังคับ)</label><textarea id="newEx" rows="2" placeholder="I rest on Sunday."></textarea><button class="primary" id="save" style="width:100%">บันทึกคำศัพท์</button><p id="savedmsg" class="notice hidden"></p></div><div class="card"><h3>เพิ่มหลายคำพร้อมกัน</h3><p class="small muted">ใส่ทีละบรรทัด รูปแบบ: English = ไทย</p><textarea id="bulk" rows="5" placeholder="Sunday = วันอาทิตย์&#10;Monday = วันจันทร์"></textarea><button class="primary" id="bulkSave">นำเข้าคำศัพท์</button></div></section>
+<section id="manage" class="page hidden"><div class="card"><h2>คำศัพท์ของฉัน <span id="total"></span></h2><input id="search" placeholder="ค้นหาคำศัพท์..."><div id="list"></div><div class="actions"><button id="export" class="primary">สำรองข้อมูล</button><button id="importBtn" class="primary">นำเข้าข้อมูล</button></div><input type="file" id="file" accept=".json" class="hidden"><button id="reset" style="background:#ffe0e0;color:#8c2020;width:100%;margin-top:12px">คืนค่าคำศัพท์เริ่มต้น</button></div></section>
+</main>
+<script>
+const starter=[["Sunday","วันอาทิตย์"],["Monday","วันจันทร์"],["Tuesday","วันอังคาร"],["Wednesday","วันพุธ"],["Thursday","วันพฤหัสบดี"],["Friday","วันศุกร์"],["Saturday","วันเสาร์"],["Man","ผู้ชาย / ชายหนึ่งคน"],["Men","ผู้ชายหลายคน"],["Male","เพศชาย"],["Woman","ผู้หญิง / หญิงหนึ่งคน"],["Women","ผู้หญิงหลายคน"],["Child","เด็กหนึ่งคน"],["Children","เด็กหลายคน"],["Book","หนังสือ"],["Water","น้ำ"],["Food","อาหาร"],["House","บ้าน"],["School","โรงเรียน"],["Friend","เพื่อน"]];
+let vocab=JSON.parse(localStorage.getItem("evocab")||"null")||starter.map(x=>({en:x[0],th:x[1],ex:""}));
+function saveData(){localStorage.setItem("evocab",JSON.stringify(vocab))}
+let page="quiz";document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.page));page=b.dataset.page;if(page==="manage")renderList();if(page==="cards")renderFlash()});
+let deck=[],idx=0,score=0,selected=null,answered=false;
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function start(){deck=shuffle(vocab).slice(0,Math.min(10,vocab.length));idx=0;score=0;showQ()}
+function showQ(){selected=null;answered=false;document.getElementById("feedback").classList.add("hidden");document.getElementById("check").disabled=false;document.getElementById("next").textContent=idx===deck.length-1?"ดูคะแนน →":"ข้อต่อไป →";if(idx>=deck.length){document.getElementById("question").textContent=`ทำครบแล้ว! คะแนน ${score} / ${deck.length}`;document.getElementById("choices").innerHTML="";document.getElementById("prompt").textContent="เก่งมาก ลองเริ่มชุดใหม่เพื่อฝึกอีกครั้ง";document.getElementById("qcount").textContent="จบแบบทดสอบ";return}
+let item=deck[idx],mode=document.getElementById("mode").value,reverse=mode==="reverse";document.getElementById("prompt").textContent=reverse?"เลือกคำแปลภาษาไทยที่ตรงกับภาษาอังกฤษ":"เลือกคำศัพท์ภาษาอังกฤษที่ตรงกับภาษาไทย";document.getElementById("question").textContent=reverse?item.en:item.th;document.getElementById("qcount").textContent=`ข้อ ${idx+1} / ${deck.length} · คะแนน ${score}`;document.getElementById("bar").style.width=(idx/deck.length*100)+"%";
+let choices=shuffle([item,...shuffle(vocab.filter(v=>v!==item)).slice(0,3)]);document.getElementById("choices").innerHTML="";
+if(mode==="type"){let input=document.createElement("input");input.id="typed";input.placeholder="พิมพ์คำตอบภาษาอังกฤษ...";document.getElementById("choices").append(input)}
+else choices.forEach(c=>{let b=document.createElement("button");b.className="option";b.textContent=reverse?c.th:c.en;b.onclick=()=>{if(answered)return;selected=c;document.querySelectorAll(".option").forEach(x=>x.style.outline="");b.style.outline="3px solid #315d8b"};document.getElementById("choices").append(b)});
+}
+document.getElementById("check").onclick=()=>{if(answered||idx>=deck.length)return;let mode=document.getElementById("mode").value,item=deck[idx],ans=mode==="reverse"?item.th:item.en,got=mode==="type"?document.getElementById("typed").value.trim().toLowerCase():(selected?(mode==="reverse"?selected.th:selected.en):"");if(!got){alert("กรุณาเลือกหรือพิมพ์คำตอบก่อน");return}let ok=got===ans.toLowerCase();if(ok)score++;answered=true;document.getElementById("feedback").textContent=ok?"✓ ถูกต้อง!":"✗ คำตอบคือ "+ans;document.getElementById("feedback").classList.remove("hidden");document.getElementById("qcount").textContent=`ข้อ ${idx+1} / ${deck.length} · คะแนน ${score}`;document.getElementById("check").disabled=true};
+document.getElementById("next").onclick=()=>{if(idx<deck.length)idx++;showQ()};document.getElementById("restart").onclick=start;document.getElementById("mode").onchange=start;
+document.getElementById("save").onclick=()=>{let en=newEn.value.trim(),th=newTh.value.trim();if(!en||!th){alert("กรุณากรอกทั้งคำศัพท์และคำแปล");return}vocab.push({en,th,ex:newEx.value.trim()});saveData();newEn.value=newTh.value=newEx.value="";savedmsg.textContent="บันทึกคำศัพท์แล้ว!";savedmsg.classList.remove("hidden")};
+document.getElementById("bulkSave").onclick=()=>{let lines=bulk.value.split(/\n/),n=0;lines.forEach(l=>{let p=l.split("=");if(p.length>=2&&p[0].trim()&&p.slice(1).join("=").trim()){vocab.push({en:p[0].trim(),th:p.slice(1).join("=").trim(),ex:""});n++}});saveData();bulk.value="";alert(`เพิ่มคำศัพท์ ${n} คำแล้ว`);renderList()};
+function renderList(){total.textContent=`(${vocab.length} คำ)`;let s=search.value.toLowerCase();list.innerHTML="";vocab.filter(x=>(x.en+x.th).toLowerCase().includes(s)).forEach((x,i)=>{let d=document.createElement("div");d.className="row";let t=document.createElement("div");t.innerHTML=`<b>${esc(x.en)}</b><br><span class="muted">${esc(x.th)}</span>`;let b=document.createElement("button");b.textContent="ลบ";b.style.cssText="background:#ffe0e0;color:#8c2020;padding:8px 12px";b.onclick=()=>{if(confirm("ลบคำศัพท์นี้หรือไม่?")){vocab.splice(vocab.indexOf(x),1);saveData();renderList()}};d.append(t,b);list.append(d)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}search.oninput=renderList;
+export.onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(vocab,null,2)],{type:"application/json"}));a.download="e-vocabulary-backup.json";a.click()};
+importBtn.onclick=()=>file.click();file.onchange=async()=>{try{let data=JSON.parse(await file.files[0].text());if(Array.isArray(data)){vocab=data;saveData();renderList();alert("นำเข้าข้อมูลแล้ว")}}catch(e){alert("ไฟล์ไม่ถูกต้อง")}};
+reset.onclick=()=>{if(confirm("คืนค่าคำศัพท์เริ่มต้นและลบคำที่เพิ่มเอง?")){vocab=starter.map(x=>({en:x[0],th:x[1],ex:""}));saveData();renderList()}};
+let fi=0,showMeaning=true;function renderFlash(){if(!vocab.length)return;fi%=vocab.length;flashword.textContent=vocab[fi].en;flashmeaning.textContent=showMeaning?vocab[fi].th:"••••••";fcpos.textContent=`${fi+1} / ${vocab.length}`};reveal.onclick=()=>{showMeaning=!showMeaning;renderFlash()};fcnext.onclick=()=>{fi++;showMeaning=true;renderFlash()};start();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+</script>
+</body></html>
